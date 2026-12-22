@@ -1,3 +1,16 @@
+## What I Liked
+
+- Denjiro Okouchi & Kenichi Enomoto.
+- Nice use of folk songs in the score.
+- Theatrics at the guardpost.
+
+## What I Didn't Like
+
+- The ending party scene goes on a bit long...
+- ...and despite this the film still feels a little too short.
+
+---
+
 *The Men Who Tread on the Tiger’s Tail*, or *Tora No O o Fumu Otokotachi* in the original Japanese, was released on April 24, 1952, although it was actually completed much earlier, in 1945. It was produced by Toho, runs for 59 minutes, filmed in black & white and in standard Academy film aspect ratio. The film’s concept was pitched to Toho by director Akira Kurosawa, after his planned historical epic was canned due to a “horse shortage.” Kurosawa offered to replace the canceled film with an adaptation of the famous kabuki play *Kanjinchô*, based on the historical episode of the samurai Yoshitsune’s flight from his vengeful brother Yoritomo in the 12th century. Kurosawa promised a script in under three days, a single exterior shooting location, and a single set. Lead actors Denjiro Okouchi and Kenichi Enomoto had been slated to appear in the canceled film, so Kurosawa pivoted and wrote his new script specifically for them. Kurosawa delivered a tight script, and a short but wildly entertaining film, powered by the combined performances of Okouchi and Enomoto. During production, Japan surrendered and WWII ended, precipitating a sequence of events which delayed the film’s release for seven years. American occupation forces moved in and began rooting out vestigial militaristic influences, leading to the dismissal of the film censors ensconced in Toho studios. Their last defiant act before disappearing into irrelevance was to sabotage their sworn enemy — Akira Kurosawa — by failing to report his latest film to the American censors, causing it to be banned as “unreported.” Eventually the American censors re-reviewed the film and apparently enjoyed it enough to approve its release in 1952.
 
 The film’s story begins with a troupe of itinerant monks traveling towards the border between provinces in 12th century Japan. Their porter, an impish but shrewd man, realizes that he is escorting famed samurai Yoshitsune and his retainers, who are traveling in disguise. Yoshitsune had earned fame in a prior military victory, but his rising star threatened his brother Yoritomo, who ordered his arrest. Yoshitsune seeks refuge with his ally across the border, but they must first pass through a guarded checkpoint. The porter warns them that their adversaries have already guessed their scheme and  are expecting them. The story culminates in a tense exchange at the checkpoint where Yoshitsune’s chief retainer Benkei must inhabit his role as a Buddhist monk and bluff his way through the encounter.
