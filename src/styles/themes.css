@@ -1,6 +1,6 @@
 /*
  * Site themes mapped from Omarchy (omacom/omarchy colors.toml).
- * Semantic review verdict colors stay fixed in global.css.
+ * color1 → --theme-negative, color2 → --theme-positive (brightened when contrast < 4.5:1 on --theme-bg).
  */
 
 :root,
@@ -12,6 +12,8 @@
   --theme-accent: #7e9cd8;
   --theme-surface: #17171e;
   --theme-pattern: #54546d;
+  --theme-negative: #ff6f6f; /* color9 #e82424, contrast-adjusted */
+  --theme-positive: #76946a; /* color2 */
 }
 
 [data-theme="lumon"] {
@@ -22,6 +24,8 @@
   --theme-accent: #8bc9eb;
   --theme-surface: #1b2d40;
   --theme-pattern: #304860;
+  --theme-negative: #73a6cb; /* color9 (color1 slot is blue in this theme) */
+  --theme-positive: #5e95bc; /* color2 */
 }
 
 [data-theme="matte-black"] {
@@ -32,6 +36,8 @@
   --theme-accent: #e68e0d;
   --theme-surface: #1a1a1a;
   --theme-pattern: #333333;
+  --theme-negative: #d35f5f; /* color1 */
+  --theme-positive: #ffc107; /* color2 (yellow-green slot in Omarchy) */
 }
 
 [data-theme="nord"] {
@@ -42,6 +48,8 @@
   --theme-accent: #81a1c1;
   --theme-surface: #3b4252;
   --theme-pattern: #4c566a;
+  --theme-negative: #e8888c; /* color1 #bf616a, contrast-adjusted */
+  --theme-positive: #a3be8c; /* color2 */
 }
 
 [data-theme="osaka-jade"] {
@@ -52,6 +60,8 @@
   --theme-accent: #509475;
   --theme-surface: #162620;
   --theme-pattern: #23372b;
+  --theme-negative: #ff5345; /* color1 */
+  --theme-positive: #549e6a; /* color2 */
 }
 
 [data-theme="retro-82"] {
@@ -62,6 +72,8 @@
   --theme-accent: #faa968;
   --theme-surface: #0a2138;
   --theme-pattern: #303442;
+  --theme-negative: #f85525; /* color1 */
+  --theme-positive: #8cbfb8; /* color14 (color2 #028391 below 4.5:1) */
 }
 
 [data-theme="ristretto"] {
@@ -72,6 +84,8 @@
   --theme-accent: #f38d70;
   --theme-surface: #352e2e;
   --theme-pattern: #403e41;
+  --theme-negative: #fd6883; /* color1 */
+  --theme-positive: #adda78; /* color2 */
 }
 
 [data-theme="rose-pine"] {
@@ -82,6 +96,8 @@
   --theme-accent: #56949f;
   --theme-surface: #fffaf3;
   --theme-pattern: #e0ddd8;
+  --theme-negative: #9a4a62; /* color1 #b4637a, contrast-adjusted for light bg */
+  --theme-positive: #286983; /* color2 */
 }
 
 [data-theme="tokyo-night"] {
@@ -92,6 +108,8 @@
   --theme-accent: #7aa2f7;
   --theme-surface: #24283b;
   --theme-pattern: #32344a;
+  --theme-negative: #f7768e; /* color1 */
+  --theme-positive: #9ece6a; /* color2 */
 }
 
 [data-theme="gruvbox"] {
@@ -102,6 +120,8 @@
   --theme-accent: #7daea3;
   --theme-surface: #32302f;
   --theme-pattern: #3c3836;
+  --theme-negative: #ea6962; /* color1 */
+  --theme-positive: #a9b665; /* color2 */
 }
 
 [data-theme="everforest"] {
@@ -112,6 +132,8 @@
   --theme-accent: #7fbbb3;
   --theme-surface: #343f44;
   --theme-pattern: #475258;
+  --theme-negative: #e67e80; /* color1 */
+  --theme-positive: #a7c080; /* color2 */
 }
 
 [data-theme="catppuccin"] {
@@ -122,6 +144,8 @@
   --theme-accent: #89b4fa;
   --theme-surface: #181825;
   --theme-pattern: #45475a;
+  --theme-negative: #f38ba8; /* color1 */
+  --theme-positive: #a6e3a1; /* color2 */
 }
 
 [data-theme="ethereal"] {
@@ -132,4 +156,16 @@
   --theme-accent: #7d82d9;
   --theme-surface: #0c1228;
   --theme-pattern: #3c486d;
+  --theme-negative: #ed5b5a; /* color1 */
+  --theme-positive: #92a593; /* color2 */
+}
+
+/* Pattern fill strength (Rose Pine is the light palette). */
+html:not([data-theme="rose-pine"]) {
+  --theme-pattern-opacity: 0.12;
+}
+
+html[data-theme="rose-pine"] {
+  --theme-pattern-opacity: 0.34;
+  --theme-pattern: #c9c1b8;
 }
