@@ -121,9 +121,9 @@ const people = (await getCollection("people")).sort((a, b) =>
   }
   .person-card:hover .person-name,
   .person-card:focus-visible .person-name {
-    color: var(--color-red-700);
+    color: var(--theme-accent);
     text-decoration: underline;
-    text-decoration-color: var(--color-red-700);
+    text-decoration-color: var(--theme-accent);
     text-underline-offset: 3px;
   }
   .person-profession {
@@ -135,7 +135,7 @@ const people = (await getCollection("people")).sort((a, b) =>
     color: var(--color-gray-500);
   }
   .person-card:focus-visible {
-    outline: 2px solid var(--color-red-700);
+    outline: 2px solid var(--theme-accent);
     outline-offset: 3px;
   }
   .person-card :global(.match-note[hidden]) {

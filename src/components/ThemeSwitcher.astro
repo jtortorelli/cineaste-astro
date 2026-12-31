@@ -1,0 +1,131 @@
+---
+import { DEFAULT_THEME, THEMES, THEME_STORAGE_KEY } from "../lib/themes";
+---
+
+<div class="theme-switcher">
+  <label class="theme-switcher-label" for="site-theme">Theme</label>
+  <select id="site-theme" class="theme-select" name="theme" autocomplete="off">
+    {
+      THEMES.map((theme) => (
+        <option value={theme.id}>{theme.label}</option>
+      ))
+    }
+  </select>
+</div>
+
+<script
+  define:vars={{
+    defaultTheme: DEFAULT_THEME,
+    storageKey: THEME_STORAGE_KEY,
+    themePatternColors: {
+      kanagawa: "#54546d",
+      lumon: "#304860",
+      "matte-black": "#333333",
+      nord: "#4c566a",
+      "osaka-jade": "#23372b",
+      "retro-82": "#303442",
+      ristretto: "#403e41",
+      "rose-pine": "#d6d2cc",
+      "tokyo-night": "#32344a",
+      gruvbox: "#3c3836",
+      everforest: "#475258",
+      catppuccin: "#45475a",
+      ethereal: "#3c486d",
+    },
+  }}
+>
+  function patternFor(themeId) {
+    const fill = themePatternColors[themeId] ?? themePatternColors[defaultTheme];
+    const hex = fill.replace("#", "");
+    const svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="84" height="48" viewBox="0 0 84 48"><g fill-rule="evenodd"><g fill="#' +
+      hex +
+      '" fill-opacity="0.11"><path d="M0 0h12v6H0V0zm0 6h6v6H0V6zm6 6h6v6H6v-6zm12 0h6v6h-6v-6zm-6 6h6v6h-6v-6zm6 6h6v6h-6v-6zm0 6h12v6H18v-6z"/></g></g></svg>';
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
+
+  function applyTheme(themeId, persist) {
+    const root = document.documentElement;
+    root.setAttribute("data-theme", themeId);
+    root.style.setProperty("--theme-pattern-image", patternFor(themeId));
+    if (persist) {
+      try {
+        localStorage.setItem(storageKey, themeId);
+      } catch (_) {}
+    }
+    const select = document.getElementById("site-theme");
+    if (select && select.value !== themeId) {
+      select.value = themeId;
+    }
+  }
+
+  function readStoredTheme() {
+    try {
+      const stored = localStorage.getItem(storageKey);
+      if (stored && Object.prototype.hasOwnProperty.call(themePatternColors, stored)) {
+        return stored;
+      }
+    } catch (_) {}
+    return defaultTheme;
+  }
+
+  applyTheme(readStoredTheme(), false);
+
+  const selectEl = document.getElementById("site-theme");
+  selectEl?.addEventListener("change", (event) => {
+    const target = event.target;
+    if (target instanceof HTMLSelectElement) {
+      applyTheme(target.value, true);
+    }
+  });
+</script>
+
+<style>
+  .theme-switcher {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .theme-switcher-label {
+    font-family: var(--font-detail);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--theme-muted);
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+  .theme-select {
+    font-family: var(--font-detail);
+    font-size: 0.75rem;
+    color: var(--theme-text);
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 999px;
+    padding: 6px 10px;
+    max-width: 9.5rem;
+    cursor: pointer;
+  }
+  .theme-select:focus-visible {
+    outline: 2px solid var(--theme-accent);
+    outline-offset: 2px;
+  }
+  @media (max-width: 720px) {
+    .theme-switcher {
+      order: 4;
+      flex: 1 1 auto;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+    .theme-select {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+</style>

@@ -2,6 +2,8 @@
 import "../styles/global.css";
 import Icon from "../components/Icon.astro";
 import SocialLink from "../components/SocialLink.astro";
+import ThemeSwitcher from "../components/ThemeSwitcher.astro";
+import { DEFAULT_THEME, THEME_STORAGE_KEY } from "../lib/themes";
 
 interface Props {
   title?: string;
@@ -34,12 +36,25 @@ const headerSearch = pathname.startsWith("/people")
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={DEFAULT_THEME}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
+    <script
+      is:inline
+      define:vars={{ defaultTheme: DEFAULT_THEME, storageKey: THEME_STORAGE_KEY }}
+    >
+      (function () {
+        var theme = defaultTheme;
+        try {
+          var stored = localStorage.getItem(storageKey);
+          if (stored) theme = stored;
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
   </head>
   <body>
     <div class="site-shell flex flex-col">
@@ -82,6 +97,7 @@ const headerSearch = pathname.startsWith("/people")
                 ))
               }
             </nav>
+            <ThemeSwitcher />
           </div>
         </header>
         <main class="px-4 py-10 sm:px-6 lg:px-8">
@@ -144,8 +160,8 @@ const headerSearch = pathname.startsWith("/people")
       .wordmark {
         margin-right: auto;
         flex: none;
-        font-family: var(--font-content);
-        color: var(--color-red-700);
+        font-family: var(--font-display);
+        color: var(--theme-accent);
         font-size: 1.25rem;
         line-height: 1.15;
         text-decoration: none;
@@ -157,7 +173,7 @@ const headerSearch = pathname.startsWith("/people")
         font-size: 10px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        color: var(--color-gray-500);
+        color: var(--theme-muted);
       }
       .site-nav {
         display: flex;
@@ -167,21 +183,21 @@ const headerSearch = pathname.startsWith("/people")
       .site-nav a {
         font-family: var(--font-content);
         font-size: 1rem;
-        color: var(--color-gray-700);
+        color: var(--theme-text);
         padding: 10px 12px;
         border-bottom: 2px solid transparent;
         text-decoration: none;
       }
       .site-nav a[aria-current="page"] {
-        color: var(--color-red-700);
-        border-bottom-color: var(--color-red-700);
+        color: var(--theme-accent);
+        border-bottom-color: var(--theme-accent);
       }
       .site-nav a:hover {
-        color: var(--color-red-700);
+        color: var(--theme-accent);
       }
       .site-nav a:focus-visible,
       .wordmark:focus-visible {
-        outline: 2px solid var(--color-red-700);
+        outline: 2px solid var(--theme-accent);
         outline-offset: 3px;
       }
       .header-search {
@@ -192,14 +208,14 @@ const headerSearch = pathname.startsWith("/people")
         width: 13.5rem;
         min-width: 0;
         height: 36px;
-        border: 1px solid #d4d4d8;
+        border: 1px solid var(--theme-border);
         border-radius: 999px;
         padding: 0 12px 0 10px;
-        color: var(--color-red-700);
-        background: white;
+        color: var(--theme-accent);
+        background: var(--theme-surface);
       }
       .header-search:focus-within {
-        outline: 2px solid var(--color-red-700);
+        outline: 2px solid var(--theme-accent);
         outline-offset: 2px;
       }
       .header-search-icon {
@@ -217,7 +233,7 @@ const headerSearch = pathname.startsWith("/people")
         padding: 0;
         font-family: var(--font-content);
         font-size: 0.9rem;
-        color: var(--color-gray-700);
+        color: var(--theme-text);
         background: transparent;
       }
       .header-search input:focus {
