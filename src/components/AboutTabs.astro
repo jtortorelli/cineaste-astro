@@ -43,11 +43,11 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
     color: var(--color-gray-700);
   }
   .about-tabs a[aria-current="page"] {
-    color: var(--color-red-700);
-    border-bottom-color: var(--color-red-700);
+    color: var(--theme-accent);
+    border-bottom-color: var(--theme-accent);
   }
   .about-tabs a:focus-visible {
-    outline: 2px solid var(--color-red-700);
+    outline: 2px solid var(--theme-accent);
     outline-offset: 2px;
   }
 </style>

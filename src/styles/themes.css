@@ -1,0 +1,171 @@
+/*
+ * Site themes mapped from Omarchy (omacom/omarchy colors.toml).
+ * color1 → --theme-negative, color2 → --theme-positive (brightened when contrast < 4.5:1 on --theme-bg).
+ */
+
+:root,
+[data-theme="kanagawa"] {
+  --theme-bg: #1f1f28;
+  --theme-text: #dcd7ba;
+  --theme-muted: #727169;
+  --theme-border: #54546d;
+  --theme-accent: #7e9cd8;
+  --theme-surface: #17171e;
+  --theme-pattern: #54546d;
+  --theme-negative: #ff6f6f; /* color9 #e82424, contrast-adjusted */
+  --theme-positive: #76946a; /* color2 */
+}
+
+[data-theme="lumon"] {
+  --theme-bg: #16242d;
+  --theme-text: #d6e2ee;
+  --theme-muted: #304860;
+  --theme-border: #1b2d40;
+  --theme-accent: #8bc9eb;
+  --theme-surface: #1b2d40;
+  --theme-pattern: #304860;
+  --theme-negative: #73a6cb; /* color9 (color1 slot is blue in this theme) */
+  --theme-positive: #5e95bc; /* color2 */
+}
+
+[data-theme="matte-black"] {
+  --theme-bg: #121212;
+  --theme-text: #bebebe;
+  --theme-muted: #8a8a8d;
+  --theme-border: #515151;
+  --theme-accent: #e68e0d;
+  --theme-surface: #1a1a1a;
+  --theme-pattern: #333333;
+  --theme-negative: #d35f5f; /* color1 */
+  --theme-positive: #ffc107; /* color2 (yellow-green slot in Omarchy) */
+}
+
+[data-theme="nord"] {
+  --theme-bg: #2e3440;
+  --theme-text: #d8dee9;
+  --theme-muted: #4c566a;
+  --theme-border: #3b4252;
+  --theme-accent: #81a1c1;
+  --theme-surface: #3b4252;
+  --theme-pattern: #4c566a;
+  --theme-negative: #e8888c; /* color1 #bf616a, contrast-adjusted */
+  --theme-positive: #a3be8c; /* color2 */
+}
+
+[data-theme="osaka-jade"] {
+  --theme-bg: #111c18;
+  --theme-text: #c1c497;
+  --theme-muted: #53685b;
+  --theme-border: #23372b;
+  --theme-accent: #509475;
+  --theme-surface: #162620;
+  --theme-pattern: #23372b;
+  --theme-negative: #ff5345; /* color1 */
+  --theme-positive: #549e6a; /* color2 */
+}
+
+[data-theme="retro-82"] {
+  --theme-bg: #05182e;
+  --theme-text: #f6dcac;
+  --theme-muted: #134e5a;
+  --theme-border: #303442;
+  --theme-accent: #faa968;
+  --theme-surface: #0a2138;
+  --theme-pattern: #303442;
+  --theme-negative: #f85525; /* color1 */
+  --theme-positive: #8cbfb8; /* color14 (color2 #028391 below 4.5:1) */
+}
+
+[data-theme="ristretto"] {
+  --theme-bg: #2c2525;
+  --theme-text: #e6d9db;
+  --theme-muted: #948a8b;
+  --theme-border: #403e41;
+  --theme-accent: #f38d70;
+  --theme-surface: #352e2e;
+  --theme-pattern: #403e41;
+  --theme-negative: #fd6883; /* color1 */
+  --theme-positive: #adda78; /* color2 */
+}
+
+[data-theme="rose-pine"] {
+  --theme-bg: #faf4ed;
+  --theme-text: #575279;
+  --theme-muted: #9893a5;
+  --theme-border: #dfdad9;
+  --theme-accent: #56949f;
+  --theme-surface: #fffaf3;
+  --theme-pattern: #e0ddd8;
+  --theme-negative: #9a4a62; /* color1 #b4637a, contrast-adjusted for light bg */
+  --theme-positive: #286983; /* color2 */
+}
+
+[data-theme="tokyo-night"] {
+  --theme-bg: #1a1b26;
+  --theme-text: #a9b1d6;
+  --theme-muted: #565f89;
+  --theme-border: #32344a;
+  --theme-accent: #7aa2f7;
+  --theme-surface: #24283b;
+  --theme-pattern: #32344a;
+  --theme-negative: #f7768e; /* color1 */
+  --theme-positive: #9ece6a; /* color2 */
+}
+
+[data-theme="gruvbox"] {
+  --theme-bg: #282828;
+  --theme-text: #d4be98;
+  --theme-muted: #928374;
+  --theme-border: #3c3836;
+  --theme-accent: #7daea3;
+  --theme-surface: #32302f;
+  --theme-pattern: #3c3836;
+  --theme-negative: #ea6962; /* color1 */
+  --theme-positive: #a9b665; /* color2 */
+}
+
+[data-theme="everforest"] {
+  --theme-bg: #2d353b;
+  --theme-text: #d3c6aa;
+  --theme-muted: #7a8478;
+  --theme-border: #475258;
+  --theme-accent: #7fbbb3;
+  --theme-surface: #343f44;
+  --theme-pattern: #475258;
+  --theme-negative: #e67e80; /* color1 */
+  --theme-positive: #a7c080; /* color2 */
+}
+
+[data-theme="catppuccin"] {
+  --theme-bg: #1e1e2e;
+  --theme-text: #cdd6f4;
+  --theme-muted: #6c7086;
+  --theme-border: #45475a;
+  --theme-accent: #89b4fa;
+  --theme-surface: #181825;
+  --theme-pattern: #45475a;
+  --theme-negative: #f38ba8; /* color1 */
+  --theme-positive: #a6e3a1; /* color2 */
+}
+
+[data-theme="ethereal"] {
+  --theme-bg: #060b1e;
+  --theme-text: #ffcead;
+  --theme-muted: #6d7db6;
+  --theme-border: #3c486d;
+  --theme-accent: #7d82d9;
+  --theme-surface: #0c1228;
+  --theme-pattern: #3c486d;
+  --theme-negative: #ed5b5a; /* color1 */
+  --theme-positive: #92a593; /* color2 */
+}
+
+/* Pattern fill strength (Rose Pine is the light palette). */
+html:not([data-theme="rose-pine"]) {
+  --theme-pattern-opacity: 0.12;
+}
+
+html[data-theme="rose-pine"] {
+  --theme-pattern-opacity: 0.34;
+  --theme-pattern: #c9c1b8;
+}

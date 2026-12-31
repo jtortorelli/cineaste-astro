@@ -1,0 +1,80 @@
+---
+import { THEMES } from "../lib/themes";
+---
+
+<div class="theme-switcher">
+  <label class="theme-switcher-label" for="site-theme">Theme</label>
+  <select id="site-theme" class="theme-select" name="theme" autocomplete="off">
+    {
+      THEMES.map((theme) => (
+        <option value={theme.id}>{theme.label}</option>
+      ))
+    }
+  </select>
+</div>
+
+<script>
+  import { applySiteTheme, readStoredThemeId } from "../lib/theme-client";
+
+  applySiteTheme(readStoredThemeId(), false);
+
+  const selectEl = document.getElementById("site-theme");
+  selectEl?.addEventListener("change", (event) => {
+    const target = event.target;
+    if (target instanceof HTMLSelectElement) {
+      applySiteTheme(target.value, true);
+    }
+  });
+</script>
+
+<style>
+  .theme-switcher {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .theme-switcher-label {
+    font-family: var(--font-detail);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--theme-muted);
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+  .theme-select {
+    font-family: var(--font-detail);
+    font-size: 0.75rem;
+    line-height: 1.25;
+    color: var(--theme-text);
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 999px;
+    padding: 6px 2.25rem 6px 12px;
+    min-height: 36px;
+    max-width: 9.75rem;
+    cursor: pointer;
+  }
+  .theme-select:focus-visible {
+    outline: 2px solid var(--theme-accent);
+    outline-offset: 2px;
+  }
+  @media (max-width: 720px) {
+    .theme-switcher {
+      order: 4;
+      flex: 1 1 auto;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+    .theme-select {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+</style>

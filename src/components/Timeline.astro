@@ -21,7 +21,7 @@ const { end } = Astro.props;
   .rail :global(.rail-item) {
     position: relative;
     padding: 0 0 32px 20px;
-    border-left: 2px solid var(--color-red-700);
+    border-left: 2px solid var(--theme-accent);
   }
   .rail :global(.rail-item:last-child) {
     padding-bottom: 0;
@@ -34,9 +34,9 @@ const { end } = Astro.props;
     top: 5px;
     width: 12px;
     height: 12px;
-    border: 1px solid white;
+    border: 1px solid var(--theme-bg);
     border-radius: 9999px;
-    background: var(--color-red-700);
+    background: var(--theme-accent);
   }
   .rail :global(.rail-heading) {
     display: flex;
@@ -55,7 +55,7 @@ const { end } = Astro.props;
     font-family: var(--font-detail);
     font-size: 1rem;
     font-weight: 500;
-    color: var(--color-red-700);
+    color: var(--theme-accent);
   }
   .rail :global(.rail-end) {
     line-height: 1.4;

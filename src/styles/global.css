@@ -1,16 +1,50 @@
 @import "tailwindcss";
 @plugin "daisyui" {
-  themes: light --default;
+  themes: false;
 }
+@import "./themes.css";
 @import "./fonts.css";
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
-    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-display: "Petrona", serif;
-  --font-content: "Petrona", serif;
-  --font-detail: "Sono", monospace;
+  --font-sans: "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist Serif", serif;
+  --font-content: "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-detail: "Geist Mono", ui-monospace, monospace;
   --font-japanese: "Noto Serif JP", serif;
+
+  --color-accent: var(--theme-accent);
+  --color-gray-700: var(--theme-text);
+  --color-gray-500: var(--theme-muted);
+  --color-gray-400: var(--theme-muted);
+  --color-gray-300: var(--theme-border);
+
+  --color-red-100: color-mix(in srgb, var(--theme-negative) 14%, transparent);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  html[data-theme="rose-pine"] {
+    color-scheme: light;
+  }
+  body {
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    min-height: 100vh;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--theme-bg);
+    background-image: var(--theme-pattern-image);
+    background-repeat: repeat;
+    background-size: 84px 48px;
+    background-position: 0 0;
+  }
 }
 
 @layer components {
@@ -22,7 +56,7 @@
     font-family: var(--font-content);
     font-size: 1rem;
     line-height: 1.6;
-    color: var(--color-gray-700);
+    color: var(--theme-text);
   }
   .reading > * + * {
     margin-top: 1em;
@@ -47,12 +81,13 @@
     font-size: 1rem;
     font-weight: 650;
     line-height: 1.3;
+    font-family: var(--font-display);
   }
   .reading .verdict-group.liked h2 {
-    color: var(--color-green-700);
+    color: var(--theme-positive);
   }
   .reading .verdict-group.disliked h2 {
-    color: var(--color-red-700);
+    color: var(--theme-negative);
   }
   .reading ul,
   .reading ol {
@@ -68,13 +103,13 @@
     margin-top: 0.3em;
   }
   .reading li::marker {
-    color: var(--color-gray-400);
+    color: var(--theme-muted);
   }
   .reading .verdict-group.liked li::marker {
-    color: var(--color-green-700);
+    color: var(--theme-positive);
   }
   .reading .verdict-group.disliked li::marker {
-    color: var(--color-red-700);
+    color: var(--theme-negative);
   }
   .reading > hr {
     width: 5rem;
@@ -82,7 +117,7 @@
     margin-inline: auto;
     border: 0;
     border-radius: 999px;
-    background: var(--color-gray-300);
+    background: var(--theme-border);
   }
   .reading > * + hr,
   .reading > hr + * {
@@ -109,5 +144,10 @@
       align-items: start;
       column-gap: 40px;
     }
+  }
+  .modal-box {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border: 1px solid var(--theme-border);
   }
 }

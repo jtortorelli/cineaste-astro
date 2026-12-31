@@ -198,9 +198,9 @@ const seriesNames = [...new Set(catalog.map((film) => film.series).filter(Boolea
   .chip {
     min-height: 44px;
     padding: 0 14px;
-    border: 1px solid #d4d4d8;
+    border: 1px solid var(--theme-border);
     border-radius: var(--radius-selector);
-    background: white;
+    background: var(--theme-surface);
     font-family: var(--font-detail);
     font-size: 12px;
     letter-spacing: 0.04em;
@@ -209,17 +209,17 @@ const seriesNames = [...new Set(catalog.map((film) => film.series).filter(Boolea
   }
   .chip[aria-pressed="true"],
   .chip[aria-checked="true"] {
-    color: var(--color-red-700);
-    border-color: var(--color-red-700);
-    background-color: var(--color-red-100);
+    color: var(--theme-accent);
+    border-color: var(--theme-accent);
+    background-color: color-mix(in srgb, var(--theme-accent) 14%, transparent);
   }
   .chip:hover {
-    color: var(--color-red-700);
+    color: var(--theme-accent);
   }
   .chip:focus-visible,
   .series-filter select:focus-visible,
   .film-card:focus-visible {
-    outline: 2px solid var(--color-red-700);
+    outline: 2px solid var(--theme-accent);
     outline-offset: 3px;
   }
   .series-filter {
@@ -232,9 +232,9 @@ const seriesNames = [...new Set(catalog.map((film) => film.series).filter(Boolea
     color: var(--color-gray-700);
   }
   .series-filter select.is-set {
-    --input-color: var(--color-red-700);
-    border-color: var(--color-red-700);
-    color: var(--color-red-700);
+    --input-color: var(--theme-accent);
+    border-color: var(--theme-accent);
+    color: var(--theme-accent);
   }
   .filter-tools .chip {
     align-self: flex-end;
@@ -286,9 +286,9 @@ const seriesNames = [...new Set(catalog.map((film) => film.series).filter(Boolea
   }
   .film-card:hover .film-title,
   .film-card:focus-visible .film-title {
-    color: var(--color-red-700);
+    color: var(--theme-accent);
     text-decoration: underline;
-    text-decoration-color: var(--color-red-700);
+    text-decoration-color: var(--theme-accent);
     text-underline-offset: 3px;
   }
   .film-year {
